@@ -3,6 +3,8 @@
 const byId = id => document.getElementById(id);
 const chapters = window.OpticsContent || [];
 const labs = window.OpticsLabs || {};
+const equations = window.OpticsEquations || {};
+const enrichment = window.OpticsEnrichment || {};
 const create = (tag, label, cls) => {
   const node = document.createElement(tag);
   if (label !== undefined) node.textContent = label;
@@ -67,9 +69,21 @@ function showConnections(id) {
   for(const [i,b] of mapButtons)b.setAttribute("aria-pressed",String(i===id));
   const button=create("button","复习本章","button");button.type="button";
   button.addEventListener("click",()=>{select.value=id;search.value="";renderLessons();location.hash="study";});
-  byId("connections").replaceChildren(create("p",links[id]||ch.summary),button);
+  const flow=create("ol",undefined,"concept-flow");
+  for(const text of (links[id]||ch.summary).split(" → "))flow.append(create("li",text));
+  const collection=create("div",undefined,"map-topics");
+  for(const topic of ch.topics.slice(0,6)){
+    const action=create("button",topic.title,"button");action.type="button";
+    action.addEventListener("click",()=>{select.value=id;search.value=topic.title;renderLessons();location.hash="study";});
+    collection.append(action);
+  }
+  byId("connections").replaceChildren(flow,collection,button);
 }
-for (const [id,lab] of Object.entries(labs)) labSelect.append(new Option(lab.title,id));
+for(const ch of chapters){
+  const group=create("optgroup");group.label="第 "+ch.id+" 章 · "+ch.title;
+  for(const [id,lab] of Object.entries(labs))if(Number(lab.topic)===ch.id)group.append(new Option(lab.title,id));
+  if(group.childNodes.length)labSelect.append(group);
+}
 let parameters={};
 function renderLab(){
   const lab=labs[labSelect.value];
@@ -88,6 +102,19 @@ function selectLab(id){
   byId("lab-title").textContent=lab.title;
   byId("lab-intro").textContent=lab.intro;
   byId("lab-insight").textContent=lab.takeaway;
+  const shortcuts=byId("lab-shortcuts");
+  shortcuts.replaceChildren(...Object.entries(labs).filter(([,other])=>other.topic===lab.topic).map(([key,other])=>{
+    const button=create("button",other.title.split("｜")[0],"button");button.type="button";
+    button.setAttribute("aria-pressed",String(key===id));
+    button.addEventListener("click",()=>selectLab(key));return button;
+  }));
+  const challenge=enrichment.challenges?.[id];
+  byId("lab-challenge").hidden=!challenge;
+  byId("lab-challenge").open=false;
+  if(challenge){
+    byId("lab-question").textContent="先预测 · "+challenge[0];
+    byId("lab-answer").textContent=challenge[1];
+  }
   byId("diagram").setAttribute("aria-label",lab.title+" 图样或光路");
   parameters=Object.fromEntries(lab.controls.map(c=>[c.key,c.value]));
   byId("controls").replaceChildren(...lab.controls.map(c=>{
@@ -106,6 +133,19 @@ function sectionText(prefix,text){
   const p=create("p"), bold=create("strong",prefix+"　");
   p.append(bold,document.createTextNode(text));return p;
 }
+function formulaBlock(ch,t){
+  const index=ch.topics.indexOf(t);
+  const texList=t.equations || equations[ch.id]?.[index];
+  const block=create("div",undefined,"formula-block");
+  if(!window.katex || !texList?.length)return create("div",t.formula,"formula");
+  texList.forEach((tex,line)=>{
+    const row=create("div",undefined,"equation-row"), math=create("div",undefined,"equation-math");
+    window.katex.render(tex,math,{displayMode:true,throwOnError:false,trust:false,strict:"ignore"});
+    row.append(math,create("span","("+ch.id+"."+(index+1)+String.fromCharCode(97+line)+")","equation-number"));
+    block.append(row);
+  });
+  return block;
+}
 function renderLessons(){
   const query=search.value.trim().toLowerCase(), target=byId("lessons");
   target.replaceChildren();
@@ -118,13 +158,15 @@ function renderLessons(){
     const section=create("section",undefined,"chapter");
     section.append(create("h3","第 "+ch.id+" 章　"+ch.title),create("p",ch.summary));
     if(ch.source)section.append(create("p",ch.source,"chapter-meta"));
+    if(enrichment.plans?.[ch.id])section.append(sectionText("学习顺序",enrichment.plans[ch.id]));
     for(const t of topics){
       const lesson=create("details",undefined,"lesson");
       lesson.open=Boolean(query);
       lesson.append(create("summary",t.title),create("p",t.intro));
       if(t.picture)lesson.append(sectionText("物理图景",t.picture));
-      if(t.formula)lesson.append(create("div",t.formula,"formula"));
+      if(t.formula || t.equations)lesson.append(formulaBlock(ch,t));
       if(t.detail)lesson.append(sectionText("推理和条件",t.detail));
+      if(t.transfer)lesson.append(sectionText("如何迁移",t.transfer));
       if(t.misconception)lesson.append(sectionText("辨析",t.misconception));
       const actions=create("div",undefined,"actions");
       for(const id of t.labs||[]){

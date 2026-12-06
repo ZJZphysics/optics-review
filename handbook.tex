@@ -78,7 +78,7 @@
 
 \chapter*{复习怎么开始}
 \addcontentsline{toc}{chapter}{复习怎么开始}
-第 1--5 章以课程包的专题课件和历年可辨试题为依据。课件集中在干涉、衍射、几何光学、光学仪器和偏振，故这五章列为复习主体。第 6--8 章按教材做概念延伸，实际考查范围以任课教师的通知为准。
+每章开头依次放置知识关系图、术语和物理图景、公式条件以及一道入门例题。课上问答、仪器和实验细节接在导读之后。第 1--5 章以课程包的专题课件和历年可辨试题为依据。课件集中在干涉、衍射、几何光学、光学仪器和偏振，故这五章列为复习主体。第 6--8 章按教材做概念延伸，实际考查范围以任课教师的通知为准。
 
 \begin{quickbox}{从现象写到公式}
 先写实验中改变了哪个量，再写公式里哪个相位、角度、位置或振幅随它变，最后落到屏上的可观察结果。答题时标明入射角如何量、使用哪段介质的波长、光是在去程改变还是往返都改变。
@@ -102,6 +102,51 @@
 
 \mainmatter
 \chapter{光的干涉}
+
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+相位差把看不见的电场变化，变成屏上可记录的明暗。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {电场振动};
+\node[concept] (p1) at (2.75,0) {光程与相位差};
+\node[concept] (p2) at (5.5,0) {相干叠加};
+\node[concept] (p3) at (8.25,0) {双缝与薄膜};
+\node[concept] (p4) at (11,0) {测波长与位移};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 折射率或路程改变，先影响光程。相邻光束到达同一点时，由光程差和反射相位决定它们是相长还是相消。把这个判断对很多位置做一遍，便得到条纹。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[振幅与光强] 用简谐波描述时，振幅是电场振动量的峰值。对同一介质中的简谐波，平均光强与电场振幅的平方成正比。两束光相遇时，先加电场，再由总电场算光强。
+\item[相位与光程] 相位记录振动的进度。光进入折射率较大的介质后，同样一米几何长度跨过更多个波长，因此真空波长固定时，光程用折射率给各段长度加权。频率由源决定，在静止界面连续。
+\item[相干性与可见度] 相干性考查两束光的相位差在探测时间内是否稳定。可见度还取决于两束的振幅是否接近，因此提高相干性与平衡两束强度是两件不同的事。
+\item[分波面与分振幅] 杨氏双缝让同一波面的两个小区域成为次波源。薄膜与迈克耳孙装置用反射和透射把一束光分成几束，再使它们重合。这两种办法都能保留来源之间的相位联系。
+\item[等厚、等倾和多光束] 劈尖和牛顿环把膜厚写在条纹位置上，平行薄膜的等倾环把传播方向写在条纹上。法布里--珀罗将许多往返波相加，只有接近共振的相位条件才能保持很高的透射。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+\Delta\phi=\frac{2\pi}{\lambda_0}\,\Delta\mathcal L+\Delta\phi_{\mathrm{r}},\qquad \mathcal L=\int n\,\mathrm ds
+\end{equation}
+\begin{equation}
+I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi
+\end{equation}
+\begin{equation}
+\Delta y\simeq \frac{\lambda L}{d},\qquad N\lambda_0=2|\Delta d|
+\end{equation}
+第一式中真空波长与光程配对，反射对两束光造成的相位差单独计入。第二式要求同偏振、完全相干。第三行分别用于近轴双缝和轴上迈克耳孙移镜计数。薄膜题先标两次反射发生在哪些界面，再判相位是否额外差半周。
+
+\begin{quickbox}{入门算例}
+用波长 $600\,\mathrm{nm}$ 的激光做迈克耳孙实验。把动镜移 $90\,\mu\mathrm m$，观察中心有多少次同类条纹经过？一去一回使光程差变 $180\,\mu\mathrm m$，每改变一个波长经过一次，得 $N=300$。若改测双缝条纹，移动屏会改变条纹尺度，便没有这个往返因子。
+\end{quickbox}
+
+
+
 
 \section*{1.1–1.3 从电场叠加到杨氏双缝}
 \phantomsection\addcontentsline{toc}{section}{1.1–1.3 从电场叠加到杨氏双缝}
@@ -334,6 +379,51 @@ D_{m+p}^2-D_m^2=4pR\lambda_0.
 
 \chapter{光的衍射}
 
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+一条缝也能产生明暗，因为缝内部不同位置发出的次波会互相叠加。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {入射波面};
+\node[concept] (p1) at (2.75,0) {孔径限制波面};
+\node[concept] (p2) at (5.5,0) {次波相位相加};
+\node[concept] (p3) at (8.25,0) {光强包络};
+\node[concept] (p4) at (11,0) {分光与分辨};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 先确定哪些次波可到达屏幕，再比较它们在观察方向上的相位分布。缝内连续叠加决定单缝包络，多缝间的周期排列决定光栅主峰的位置。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[惠更斯--菲涅耳原理] 把未被挡住的波面分成小面元。每个面元对屏点贡献一个带振幅和相位的次波。屏点光强来自合成复振幅的模平方。
+\item[菲涅耳半波带] 基于指定的观察点，把波面沿光程每增加半个波长划一个带。邻带相位近似相反，若振幅接近就近似抵消，因此改动圆孔或圆屏时轴上也可能有明暗变化。
+\item[近场和远场] 近场应保留波面的曲率。满足远场近似时，给定观察方向只需看孔径上从一端到另一端的线性相位变化。会聚透镜后焦面可用来观测这个角分布。
+\item[单缝和艾里斑] 单缝越窄，需要越大的角度才能让缝两边累积足够的相位差来抵消。圆孔的中心亮斑称艾里斑，第一暗环给出它的角半径。
+\item[光栅及缺级] 栅距决定各缝同相的方向，缝宽决定单缝暗纹的位置。如果两个条件落在同一方向，恰好遇到单缝暗纹的光栅级次消失。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+b\sin\theta_{\mathrm{dark}}=m\lambda,\qquad m=\pm1,\pm2,\ldots
+\end{equation}
+\begin{equation}
+d\sin\theta_m=m\lambda,\qquad \theta_{\mathrm R}\simeq 1.22\,\frac{\lambda}{D}
+\end{equation}
+\begin{equation}
+2d_{\mathrm{plane}}\sin\theta_{\mathrm B}=m\lambda
+\end{equation}
+第一式为空气中正入射的单缝暗纹条件。第二行左式为正入射光栅主峰，右式的 $D$ 是圆孔直径，给出瑞利角尺度。第三式为布拉格条件，角度从晶面量起。光栅式的角度从法线量起，三个角的物理意义各不相同。
+
+\begin{quickbox}{入门算例}
+正入射光栅的栅距 $d=3b$，缝宽为 $b$。第三级按光栅条件有 $d\sin\theta=3\lambda$，换成缝宽后得 $b\sin\theta=\lambda$，与单缝第一暗纹重合。因此若该方向处在可达范围内，第三级缺级。
+\end{quickbox}
+
+
+
+
 \section*{2.1 为什么光能进入几何阴影}
 \phantomsection\addcontentsline{toc}{section}{2.1 为什么光能进入几何阴影}
 
@@ -545,6 +635,51 @@ b\sin\theta &= q\lambda,\qquad q\ne0, \\
 
 \chapter{几何光学的基本原理}
 
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+先画光线，再判断会聚点。公式用来确定像落在哪里以及放大多少。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {光程取驻值};
+\node[concept] (p1) at (2.75,0) {折射与反射};
+\node[concept] (p2) at (5.5,0) {近轴光束};
+\node[concept] (p3) at (8.25,0) {会聚或发散};
+\node[concept] (p4) at (11,0) {实像与虚像};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 以折射定律处理单个界面，以近轴近似把曲面上的复杂传播化简，再将前一元件的像当成后一元件的物。仪器光路就是这样一级一级接起来。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[光线与波面] 波面由相位相同的点组成。均匀各向同性介质中光线沿波面法线传播。器件尺寸远大于波长且不关注衍射细节时，用光线模型通常足够。
+\item[驻光程] 固定两端，真实光路附近的微小路径扰动使光程的一阶变化为零。沿反射面或折射面挪动交点，用这个条件可推出角度关系。
+\item[折射与全反射] 角度从界面法线量起。进入较高折射率介质时，折射线向法线靠近。由高折射率介质射向低折射率介质时，超过临界角，透射侧没有向远方传播的折射光。
+\item[实像、虚像与实物、虚物] 离开元件的光线真的相交就形成实像，反向延长才相交就形成虚像。入射光若正朝一个尚未到达的汇聚点走，该点是此元件的虚物。实虚与某个元件的入射、出射光束有关。
+\item[主平面和近轴成像] 近轴光线与轴夹角小，可以线性化折射关系。厚透镜和复杂系统要从相应主平面量物像距离，薄透镜常把二者并在一个平面上。焦点不是随意放置的参考点，而是平行光的会聚点或出射光变为平行前的对应物点。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+\delta\!\int_A^B n\,\mathrm ds=0,\qquad n_1\sin i=n_2\sin r
+\end{equation}
+\begin{equation}
+\sin i_{\mathrm c}=\frac{n_2}{n_1}\quad(n_1>n_2)
+\end{equation}
+\begin{equation}
+\frac1f=\frac1s+\frac1{s'},\qquad m=-\frac{s'}s
+\end{equation}
+这里的薄透镜公式用于空气中同介质、近轴成像。此处示例以实物距离正、实像距离正、会聚透镜焦距正来记。正文球面和多界面也可能用统一的坐标代数距离，使用前先确认每个符号从哪一面、朝哪个方向量。
+
+\begin{quickbox}{入门算例}
+凸透镜焦距 $10\,\mathrm{cm}$。物放在 $15\,\mathrm{cm}$ 处，得 $s'=30\,\mathrm{cm}$，$m=-2$，是倒立放大的实像。物移到 $5\,\mathrm{cm}$ 处，得 $s'=-10\,\mathrm{cm}$，$m=+2$，是正立放大的虚像。二者都可用平行于轴和过光心的主光线复核。
+\end{quickbox}
+
+
+
+
 \begin{picturebox}{从波面到光线}
 波面是同一时刻相位相同的点组成的面。各向同性介质中，光线指向波面的法线方向。孔径远大于波长、衍射角足够小时，才适合用几何光线画传播和成像。波动光学关心不同路径的相位如何叠加，几何光学保留相位对路径变化最不敏感的传播方向。成像问题因此可以追踪少数代表性光线。
 \end{picturebox}
@@ -649,6 +784,51 @@ b\sin\theta &= q\lambda,\qquad q\ne0, \\
 
 \chapter{光学仪器的基本原理}
 
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+仪器先决定光怎么走，再决定有多少光能进入、能看到多宽、能分开多近的两个点。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {物镜成像};
+\node[concept] (p1) at (2.75,0) {目镜改变视角};
+\node[concept] (p2) at (5.5,0) {光阑限制光束};
+\node[concept] (p3) at (8.25,0) {像的光强分布};
+\node[concept] (p4) at (11,0) {视场与分辨};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 画物镜和目镜以确定放大路径，找孔径光阑和视场光阑以判断亮度与范围，最后用衍射或仪器像差判断细节能否分辨。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[视角和角放大] 近处小物体能看清，往往因为它在眼前张开较大角。视觉仪器的角放大比较使用仪器前后张角，摄像传感器上的像高则是长度，两个量要分别说明。
+\item[眼睛和放大镜] 眼睛需要把光聚焦到视网膜。把物体放在会聚透镜焦点附近，出射光趋于平行，可让眼睛在较放松的调节状态下观察较大的视角。
+\item[显微镜和望远镜] 显微镜把很近的小物体先形成放大的中间实像，再用目镜角放大。望远镜把远物发来的不同方向的光分开，使方向差在出射侧变大。
+\item[光阑、光瞳和视场] 孔径光阑限制轴上点可用光锥。光瞳是这一光阑经前后系统所成的像。视场光阑主要限制轴外可见范围。可把孔径限制理解为有多少光能走，把视场限制理解为多偏的物体还能看。
+\item[分辨率和像差] 有限孔径把点像铺开，即使透镜理想也会形成衍射斑。球差、色差或彗差等使真实系统偏离近轴预言而额外模糊。角放大能让像更容易看，提升光学分辨还需要改变孔径、波长或成像条件。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+|M_{\mathrm{tel}}|=\left|\frac{f_{\mathrm{o}}}{f_{\mathrm{e}}}\right|,\qquad \mathrm{NA}=n\sin u
+\end{equation}
+\begin{equation}
+\theta_{\mathrm R}\simeq 1.22\,\frac{\lambda}{D},\qquad \Delta r_{\mathrm R}\simeq 0.61\,\frac{\lambda_0}{\mathrm{NA}}
+\end{equation}
+\begin{equation}
+R_{\mathrm g}=\frac{\lambda}{\Delta\lambda}=|m|N
+\end{equation}
+第一式用于两透镜无焦调节的望远镜，$u$ 为物方光锥半角。第二行分别是圆孔角分辨判据和常见非相干点目标的横向瑞利尺度。阿贝结果讨论周期结构及照明，使用时先辨认题目判据。最后一式为理想均匀照明光栅的分辨本领，$N$ 是被有效照亮的缝数。
+
+\begin{quickbox}{入门算例}
+两架望远镜在 $550\,\mathrm{nm}$ 下使用，物镜直径分别为 $50\,\mathrm{mm}$ 和 $100\,\mathrm{mm}$。后者的瑞利角尺度约 $6.7\times10^{-6}\,\mathrm{rad}$，为前者一半。如果只换一个焦距更短的目镜，公式中的物镜口径没变，放大变了，物镜的衍射极限仍由原来的口径决定。
+\end{quickbox}
+
+
+
+
 \begin{picturebox}{把看清一件事分成三个指标}
 放大本领关心眼睛所见的张角，聚光本领关心仪器收集的光，分辨本领关心两个细节能否独立辨认。放大一张已经模糊的照片，轮廓变大，丢失的细节仍然找不回来。望远镜增大口径同时有助于集光和改善理想衍射分辨。用不同目镜改变倍率，物镜本身的衍射极限保持原值。
 \end{picturebox}
@@ -745,6 +925,51 @@ b\sin\theta &= q\lambda,\qquad q\ne0, \\
 
 
 \chapter{光的偏振}
+
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+观察光沿传播方向前进时，电场端点在垂直截面上画出什么轨迹。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {横向电场};
+\node[concept] (p1) at (2.75,0) {正交分量分解};
+\node[concept] (p2) at (5.5,0) {振幅与相位差};
+\node[concept] (p3) at (8.25,0) {波片改变延迟};
+\node[concept] (p4) at (11,0) {检偏转成光强};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 先选两条互相垂直的参考轴，把电场投影到这两轴。分别追踪两分量的振幅和相位，最后用检偏器把分量关系变成亮度变化。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[线、圆和椭圆] 同频的两个正交分量，相差 $0$ 或 $pi$ 时通常合成直线；等振幅且相差 $pmpi/2$ 才合成圆。其余一般是椭圆。圆的旋向还需要约定观察方向。
+\item[自然光与部分偏振] 恒定光强并不意味着电场方向恒定。自然光在通常的观测时间内没有固定偏振方向。部分偏振含有可辨偏振的成分。单独转动检偏器，圆偏振和自然光都可能显得等亮。
+\item[马吕斯投影] 理想检偏器透过电场在透光轴上的投影，先乘 $cos	heta$。探测器测光强，故角因子被平方。
+\item[布儒斯特角和双折射] 在适当的介质界面，反射光的 $p$ 分量可完全消失而只余 $s$ 分量。单轴晶体中普通光和异常光一般经历不同的折射，波片利用两本征分量的传播相位差。
+\item[波片与偏振干涉] 波片把快慢轴分量延迟不同的相位，理想波片不改变各轴分量的振幅。两正交分量直接相加时光强没有交叉项，经过检偏器投影到同一方向后可以出现干涉。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+I=I_0\cos^2\theta,\qquad \tan i_{\mathrm B}=\frac{n_2}{n_1}
+\end{equation}
+\begin{equation}
+\Delta\phi=\frac{2\pi}{\lambda_0}(n_{\mathrm s}-n_{\mathrm f})\,t
+\end{equation}
+\begin{equation}
+E_{\mathrm f}=E_0\cos\alpha,\qquad E_{\mathrm s}=E_0\sin\alpha
+\end{equation}
+马吕斯式的 $I_0$ 为到达检偏器的线偏振光强。布儒斯特角从法线量起，适用于透明、非磁介质的常见情况。波片公式按正入射，$t$ 是厚度、$n_{mathrm s}$ 和 $n_{mathrm f}$ 分别为慢轴和快轴的有效折射率。
+
+\begin{quickbox}{入门算例}
+把线偏振方向与四分之一波片快轴夹角从 $0^\circ$ 调到 $45^\circ$。在 $0^\circ$ 时只有快轴分量，出射仍为线偏振。在 $45^\circ$ 时两分量等大，相差 $\pi/2$，出射变成圆偏振。反过来，用已知的四分之一波片再加旋转检偏器时，圆偏振可以转为线偏振，随旋转出现明暗。
+\end{quickbox}
+
+
+
 
 \begin{picturebox}{看同一点的电场尖端怎样走}
 取光沿 \(+z\) 传播，在某个固定位置看横截面。线偏振的电场尖端沿一条线来回。圆偏振的尖端匀速绕圆。椭圆偏振的尖端绕椭圆。它们都可以由两个互相垂直的简谐分量叠加，区别在振幅比和相位差。自然光的横向振动方向随时间无规则改变，在长时间平均下没有优先方向。
@@ -860,6 +1085,48 @@ b\sin\theta &= q\lambda,\qquad q\ne0, \\
 \addcontentsline{toc}{part}{教材延伸}
 
 \chapter{光的吸收、散射和色散}
+
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+材料响应依赖频率。测透射强度、其他方向的光和不同颜色的偏转，可以分辨三种效应。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {光驱动材料};
+\node[concept] (p1) at (2.75,0) {频率响应};
+\node[concept] (p2) at (5.5,0) {振幅与相速度};
+\node[concept] (p3) at (8.25,0) {吸收与散射};
+\node[concept] (p4) at (11,0) {色散与分光};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 先分辨观测端在透射方向还是侧向。能量进入材料关联吸收，原方向光流转到其他方向关联散射，不同颜色的相位积累和传播方向变化关联色散。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[吸收系数] 均匀样品中每段长度损失的光强与该处现有的光强成正比，因此沿程衰减是指数。若制样界面反射明显，需要把反射损失从透射测量中区分出来。
+\item[选择性吸收] 材料对不同频率的吸收程度不同。吸收掉某个频带，透射光的颜色会向剩余频带偏移，所以彩色滤片是在重加权入射光谱。
+\item[弹性散射] 光与分子或颗粒作用后可改变传播方向。理想弹性散射中频率不变，原方向光变弱而侧向光变亮。
+\item[瑞利散射] 颗粒尺寸远小于波长且远离共振等条件下，短波更强。白天侧向看到偏蓝的散射光和低太阳高度角看到偏红的直射光，来自不同观察方向。
+\item[色散和折射率] 折射率因波长而异时称为色散。棱镜把不同折射率转成不同偏折角。常见正常色散玻璃中，蓝紫光折射率通常高于红光。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+I(z)=I(0)e^{-\alpha z}
+\end{equation}
+\begin{equation}
+I_{\mathrm{sc}}\propto \lambda^{-4},\qquad v_{\mathrm p}=\frac{c}{n(\lambda_0)}
+\end{equation}
+第一式为均匀材料的理想吸收模型。吸收系数 $alpha$ 的单位是长度的倒数。第二行的四次方律不能用于大颗粒或所有姿态和所有介质，$v_{mathrm p}$ 指相速度。
+
+\begin{quickbox}{入门算例}
+某介质按简化吸收模型走 $1\,\mathrm{cm}$ 剩 $80\%$，再走相同长度后剩最初强度的 $0.80^2=64\%$。第二段吸收的是进入该段的 $20\%$，故总损失不是把两个 $20\%$ 直接相加。
+\end{quickbox}
+
+
+
 \section{先区分三种可观察变化}
 \begin{picturebox}{物理图景　追踪光能和相位}
 透明均匀材料中的束缚电子受电场驱动而振荡。它的响应随频率而变。透过一段材料后，若探测到透射光减弱，先分辨能量被材料吸收、被散射到其他方向，还是在界面被反射。若传播速度随颜色而变，则是在讨论色散。
@@ -883,6 +1150,52 @@ I_{\text{散射}}\propto\frac{1}{\lambda^4}.
 \end{quickbox}
 
 \chapter{光的量子性}
+
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+计算一道量子题时，先问一次能量交换涉及哪个粒子和多少光子。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {频率与波长};
+\node[concept] (p1) at (2.75,0) {光子能量动量};
+\node[concept] (p2) at (5.5,0) {能量守恒};
+\node[concept] (p3) at (8.25,0) {动量守恒};
+\node[concept] (p4) at (11,0) {阈值与散射角};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 用频率算单光子能量，用真空波长算光子动量。光电效应主要考能量账本，康普顿散射必须同时满足能量和动量守恒。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[光量子] 光场与物质交换能量时，单个光子的能量为 $h
+u$。同一频率下增强光束通常意味着单位时间到达更多光子。
+\item[逸出功] 电子从材料表面逸出至少要付出能量 $W$。光子留下的能量可变成光电子动能。材料和表面状态不同，逸出功也可能不同。
+\item[遏止电压] 反向电场能阻止电子到达收集极。直到最快的光电子也恰好不能到达时的电压大小，给出最大初动能。
+\item[康普顿散射] 光子传递动量给近似自由的电子，散射光子的能量因此降低，波长增加。散射角确定波长增加量，和单个光子数量无关。
+\item[波动图样与量子探测] 一个个光子到达时可在屏上引起独立事件，大量事件积累后，落点分布可保留干涉与衍射图样。波动传播和单次交换对应不同层面的观察。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+E_\gamma=h\nu=\frac{hc}{\lambda_0},\qquad p_\gamma=\frac{h}{\lambda_0}
+\end{equation}
+\begin{equation}
+K_{\max}=h\nu-W,\qquad K_{\max}=eU_{\mathrm s}
+\end{equation}
+\begin{equation}
+\lambda'-\lambda=\frac{h}{m_e c}(1-\cos\theta)
+\end{equation}
+光电式为通常的单光子模型，$e$ 是元电荷的大小。康普顿式中的角为入射与散射光的夹角，模型假设电子起初静止、可近似视为自由粒子。
+
+\begin{quickbox}{入门算例}
+逸出功为 $2\,\mathrm{eV}$ 的表面用 $3\,\mathrm{eV}$ 光子照射，则最大初动能为 $1\,\mathrm{eV}$，遏止电压大小为 $1\,\mathrm V$。改用 $1.5\,\mathrm{eV}$ 光子时，即使增加强度，在通常的单光子模型下每次交换仍不足以让电子逸出。
+\end{quickbox}
+
+
+
 \section{光电效应把连续光束变成能量账本}
 \begin{picturebox}{物理图景　一个光子给一个电子多少能量}
 每个光子的能量由频率决定。在单光子光电效应模型中，逸出功是电子离开表面所需的最小能量。提高频率能增加单个光子的能量。保持频率并提高强度，主要增加单位时间到来的光子数。
@@ -904,6 +1217,48 @@ $U_{\mathrm s}$ 是遏止电压的大小。频率低于阈值时，在通常的�
 \end{quickbox}
 
 \chapter{现代光学基础}
+
+\section*{本章导读与知识地图}
+\addcontentsline{toc}{section}{本章导读与知识地图}
+\begin{picturebox}{先建立物理图景}
+用腔反馈挑选模式，用相干参考波把物光的相位信息编码进可测光强。
+\end{picturebox}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, concept/.style={draw=RuleBlue!40,fill=PanelBlue,rounded corners=3pt,align=center,text width=21mm,minimum height=13mm,font=\small},chain arrow/.style={->,draw=RuleBlue,thick}]
+\node[concept] (p0) at (0,0) {物质与光交换能量};
+\node[concept] (p1) at (2.75,0) {受激辐射};
+\node[concept] (p2) at (5.5,0) {腔内反馈选模};
+\node[concept] (p3) at (8.25,0) {相干参考波};
+\node[concept] (p4) at (11,0) {干涉记录与波前重建};
+\foreach \x/\y in {0/1,1/2,2/3,3/4}{\draw[chain arrow] (p\x.east)--(p\y.west);}
+\end{tikzpicture}
+\end{center}
+\textbf{知识链}\quad 从能级跃迁理解放大，从往返相位理解谐振，最后把干涉与衍射方法应用到全息记录和光学信息处理。
+
+\subsection*{重要概念与通俗理解}
+\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=0pt,itemsep=.55em]
+\item[自发和受激辐射] 受激辐射向激励光所在的模式增加光子。自发辐射无须已有同模式的激励光，会分布到允许的不同模式。
+\item[粒子数反转] 在参与激光跃迁的两个能级间，泵浦和弛豫机制可让上能级相对下能级更易产生净受激放大。泵浦供给能量，增益介质负责把部分能量转入光场。
+\item[阈值和谐振] 腔镜让光重复通过增益介质。一次往返需要满足相位自洽，光场增长还要求增益能补偿输出、吸收等损耗。因此有纵模条件和振荡阈值两个判断。
+\item[全息记录] 物光和参考光在感光面上干涉。交叉项随二者相对相位而变，记录下的强度图样便能携带物光的相位信息。重建时用照明光衍射该图样来恢复物光波前的一部分。
+\item[空间频率与非线性] 细条纹对应较高空间频率，低频分量关联缓慢变化的明暗。通过透镜的傅里叶面可按空间频率修改图像。高强度下某些介质会发生非线性响应，可能产生二次谐波等新频率。
+\end{description}
+
+\subsection*{代表公式与使用条件}
+\begin{equation}
+2nL=m\lambda_0,\qquad\Delta\nu\simeq\frac{c}{2nL}
+\end{equation}
+\begin{equation}
+I_{\mathrm{rec}}=|O|^2+|R|^2+OR^{*}+O^{*}R
+\end{equation}
+纵模条件忽略镜面附加相位，按均匀线性腔写。纵模间隔式假设近似无色散，范围宽或介质色散较强时需要考虑群折射率。全息式要求物光 $O$ 与参考光 $R$ 充分相干并在感光面重叠。
+
+\begin{quickbox}{入门算例}
+一空腔长 $0.30\,\mathrm m$，忽略色散，纵模间隔约为 $3.0\times10^8/(2\times0.30)=5.0\times10^8\,\mathrm{Hz}$。腔长翻倍，纵模间隔减半。是否同时有多条实际振荡谱线还取决于增益范围和模式竞争。
+\end{quickbox}
+
+
+
 \section{激光为什么要泵浦和谐振腔}
 自发辐射可在没有外来同频光子的情况下发生。受激辐射由外场触发，发出的光进入激励光所在的模式。光同时也能被低能级粒子吸收。泵浦用来建立粒子数反转，使特定频率的净增益为正。谐振腔让光往返经过增益介质，达到阈值时增益补偿一轮传播中的损耗，部分光由输出镜射出。
 \begin{picturebox}{光路与判据　反馈让选定的模式积累}
@@ -963,6 +1318,7 @@ $U_{\mathrm s}$ 是遏止电压的大小。频率低于阈值时，在通常的�
 \addcontentsline{toc}{chapter}{资料与历年题标记}
 A 为无日期期中卷及其可读版。B 为 2020--2021 学年期中卷，C 为 2022--2023 学年期中卷，D 为 2023--2024 学年第一学期卷。E 为 2020--2021 综合卷（两份扫描中相同的试题合并使用），F 为 2013--2014 综合卷。标注用于定位附件里的题型。课件支持后续三章的概念体系和实验，题型以能清楚辨认的往年卷为参考。
 
+另参考宣桂鑫编著《光学教程（第五版）学习指导书》，高等教育出版社，2014 年，ISBN 978-7-04-040648-1。采用各章先给知识框架、再分析概念和例题的组织方式。章节范围、主教材节号与课程设问仍按第六版和课程包核对。
 \begin{description}[style=multiline,leftmargin=2.1em,labelwidth=1.8em,itemsep=0.65em]
 \item[{\hypertarget{src-book}{[1]}}] 姚启钧原著，华东师大光学教材编写组改编，《光学教程》第六版，高等教育出版社，2019 年，ISBN 978-7-04-051001-0。使用你上传的扫描原件，已核对与课程包内副本相同。印刷页码第 1 章 pp. 8–63，第 2 章 pp. 64–105，§3.1 pp. 106–109。原扫描 PDF 页序分别为 24–79、80–121、122–125。\href{https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bed64c9f18f967ee7f379d4}{高等教育出版社书目、目录与样章}
 \item[{\hypertarget{src-slides1}{[2]}}] 《光学.zip》课件中的 Chap1《光的干涉》系列 PPT，文件名分别含「1-1」「1-2」「1-3」「1-6、7」「1-8、9」。按幻灯片内标题识别主题，复习材料统一使用第六版教材节号。
